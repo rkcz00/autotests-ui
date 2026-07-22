@@ -1,6 +1,7 @@
 import pytest
 from playwright.sync_api import Page
 
+from pages.courses_list_page import CoursesListPage
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 from pages.registration_page import RegistrationPage
@@ -18,3 +19,7 @@ def dashboard_page(chromium_page: Page) -> DashboardPage:
 @pytest.fixture
 def registration_page(chromium_page: Page) -> RegistrationPage:
     return RegistrationPage(page=chromium_page)
+
+@pytest.fixture
+def courses_list_page(chromium_page: Page) -> CoursesListPage:
+    return CoursesListPage(page=chromium_page)
